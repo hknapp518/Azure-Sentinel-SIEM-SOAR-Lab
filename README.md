@@ -1,96 +1,35 @@
-# Azure-Sentinel-SIEM-SOAR Lab
+# Microsoft Entra ID Security & Identity Detection Lab
+
+![Focus](https://img.shields.io/badge/Focus-Identity_Security-0078D4?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Partial_Implementation-D97706?style=for-the-badge)
 
 ## Overview
 
-Microsoft Sentinel SIEM + SOAR lab focused on identity security, featuring Entra ID attack simulations, KQL detections, automated response playbooks, and incident investigations aligned with MITRE ATT&CK.
+A Microsoft Entra ID lab focused on reducing identity attack surface and establishing authentication telemetry for Microsoft Sentinel. This repository documents implemented identity controls and an initial failed-login detection; it is not a completed end-to-end SOAR deployment.
 
-Key areas covered in this project include:
-- Microsoft Entra ID identity security
-- Conditional Access and MFA enforcement
-- Microsoft Defender threat investigation and response
-- Microsoft Purview data governance and protection
-- Sensitivity labels and auto-labeling policies
-- Data Loss Prevention (DLP)
-- Security monitoring and incident response workflows
-- Compliance alignment with NIST 800-171 and CMMC Level 2
+## Documented work
 
-The goal of this lab is to demonstrate practical experience with Microsoft security technologies used to reduce attack surface, protect sensitive data, automate governance, and improve organizational security posture.
+| Area | Evidence |
+| --- | --- |
+| Tenant configuration, MFA and logging | [Entra ID configuration](01-Attack-Surface/Entra-ID-Configuration.md) |
+| Conditional Access, legacy authentication blocking and risk-based policies | [Conditional Access](01-Attack-Surface/Conditional-Access.md) |
+| Security groups and role separation | [Identity governance](Entra-ID/identity-governance.md) |
+| Initial Sentinel failed-login analytics | [Repeated failed logins](Microsoft-Sentinel/analytics-rules/repeated-failed-logins.md) |
 
+Conditional Access documentation includes report-only testing and subsequent enforcement. Some tenant configuration evidence remains incomplete. The failed-login rule is documented with screenshots; standalone KQL and repeatable validation tests are not yet committed.
 
+## Scope and status
 
-## Architecture
+- Documented: identity configuration, Conditional Access, MFA, security groups and initial failed-login analytics.
+- Planned / not validated in this repository: password spray and impossible-travel simulations, storage anomaly detections, Defender incident investigations, MITRE mapping and Logic Apps response playbooks.
+- Empty scaffold files are retained for future work and are not evidence of implementation.
 
-<img width="4815" height="404" alt="mermaid-diagram (2)" src="https://github.com/user-attachments/assets/f9f6a60c-0d7f-4e83-ad70-e59e27b03733" />
+## Related projects
 
-## Attack Scenarios (Red Team)
+- [Sentinel Threat Detection Pipeline](https://github.com/hknapp518/sentinel-threat-detection-pipeline) — active threat intelligence and detection engineering project (currently private).
+- [Microsoft Purview Governance Lab](https://github.com/hknapp518/Microsoft-Purview-Governance-Lab) — dedicated data security and DLP portfolio; earlier Purview notes remain here for historical context.
+- [Azure Healthcare Security Landing Zone](https://github.com/hknapp518/Azure-Healthcare-Security-Landing-Zone) — cloud governance and security architecture.
 
-- Password spray and brute-force attempts against Azure identities  
-- Suspicious sign-in activity (impossible travel, unfamiliar IPs, anomalous location)  
-- Unauthorized or excessive access to Azure Blob Storage containing sensitive data  
-- Scripted or LLM-assisted generation of adversary scenarios mapped to MITRE ATT&CK  
+## Next steps
 
----
-
-## Detection Engineering (Blue Team)
-
-- Built Microsoft Sentinel analytics rules using KQL to detect identity-based threats  
-- Monitored Azure Entra ID sign-in logs, storage access logs, and VM telemetry  
-- Correlated multi-source logs for full attack visibility  
-- Mapped detections to MITRE ATT&CK cloud techniques  
-- Tuned detection rules to reduce false positives and improve accuracy  
-
----
-
-## Incident Response (Purple Team)
-
-- Investigated alerts using Microsoft Sentinel incident workflows  
-- Built and tested SOAR playbooks using Azure Logic Apps  
-- Simulated SOC response actions including:
-  - User account disablement  
-  - IP blocking via network controls  
-  - Alert escalation and notification workflows  
-- Iteratively improved detection logic based on investigation results  
-
----
-
-## Technologies Used
-
-- Microsoft Sentinel (SIEM + SOAR)  
-- Microsoft Entra ID (Identity & Access Management)  
-- Microsoft Defender for Cloud  
-- Azure Virtual Machines  
-- Azure Blob Storage  
-- Log Analytics Workspace  
-- Kusto Query Language (KQL)  
-- Azure Logic Apps  
-- MITRE ATT&CK framework alignment  
-- Optional: LLM-assisted adversary emulation for scenario generation  
-
----
-
-## Key Outcomes
-
-- Simulated a full SOC workflow from attack detection to automated response  
-- Developed cloud-based detection rules using real Azure telemetry sources  
-- Implemented MITRE ATT&CK-aligned detection engineering practices  
-- Improved understanding of identity-based threats in cloud environments  
-- Demonstrated SOC automation using SOAR playbooks  
-- Practiced detection tuning and alert optimization techniques  
-
----
-
-## Challenges & Learnings
-
-- Designing realistic identity-based attack simulations without relying on traditional Active Directory  
-- Building effective KQL queries that balance detection accuracy and false positives  
-- Correlating logs across multiple Azure services for complete incident visibility  
-- Translating raw telemetry into actionable SOC incidents in Microsoft Sentinel  
-- Understanding the importance of detection tuning and alert fatigue reduction  
-
----
-
-## Key Takeaway
-
-This lab demonstrates a full cloud-native Purple Team lifecycle:
-
-**Attack → Detect → Investigate → Respond → Improve**
+Export the failed-login KQL, validate positive and negative test cases, and document incident evidence before expanding identity detection coverage.
